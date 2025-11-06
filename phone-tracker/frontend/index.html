@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Number Tracker - ISP & Location Lookup</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="url(#gradient)"/>
+                    <path d="M28 14L20 22L12 14" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 26L20 18L28 26" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" style="stop-color:#667eea"/>
+                            <stop offset="100%" style="stop-color:#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Phone Tracker</h1>
+            </div>
+            <p class="subtitle">Track phone numbers and discover ISP information</p>
+        </header>
+
+        <main class="main-content">
+            <div class="search-section">
+                <div class="input-wrapper">
+                    <input 
+                        type="tel" 
+                        id="phoneInput" 
+                        placeholder="Enter phone number (e.g., +1234567890)" 
+                        class="phone-input"
+                        autocomplete="off"
+                    >
+                    <button id="trackBtn" class="track-btn">
+                        <span class="btn-text">Track Number</span>
+                        <span class="btn-loader" style="display: none;">
+                            <svg class="spinner" viewBox="0 0 50 50">
+                                <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+                <p class="hint">Enter international format with country code (e.g., +1 for US, +44 for UK)</p>
+            </div>
+
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <div class="results-header">
+                    <h2>Tracking Results</h2>
+                    <div class="accuracy-badge">
+                        <span class="accuracy-label">Accuracy</span>
+                        <span id="accuracyValue" class="accuracy-value">0%</span>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="card-icon">📱</div>
+                        <div class="card-content">
+                            <h3>Phone Number</h3>
+                            <p id="resultPhone" class="result-value">-</p>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="card-icon">✓</div>
+                        <div class="card-content">
+                            <h3>Status</h3>
+                            <p id="resultStatus" class="result-value">-</p>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="card-icon">🌍</div>
+                        <div class="card-content">
+                            <h3>Country</h3>
+                            <p id="resultCountry" class="result-value">-</p>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="card-icon">🏳️</div>
+                        <div class="card-content">
+                            <h3>Country Code</h3>
+                            <p id="resultCountryCode" class="result-value">-</p>
+                        </div>
+                    </div>
+
+                    <div class="result-card highlight">
+                        <div class="card-icon">🔌</div>
+                        <div class="card-content">
+                            <h3>ISP / Carrier</h3>
+                            <p id="resultISP" class="result-value">-</p>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="card-icon">📞</div>
+                        <div class="card-content">
+                            <h3>Line Type</h3>
+                            <p id="resultLineType" class="result-value">-</p>
+                        </div>
+                    </div>
+
+                    <div class="result-card full-width" id="locationCard" style="display: none;">
+                        <div class="card-icon">📍</div>
+                        <div class="card-content">
+                            <h3>Location</h3>
+                            <p id="resultLocation" class="result-value">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accuracy-bar-container">
+                    <div class="accuracy-bar-label">
+                        <span>Data Completeness</span>
+                        <span id="accuracyPercentage">0%</span>
+                    </div>
+                    <div class="accuracy-bar">
+                        <div id="accuracyBarFill" class="accuracy-bar-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>How It Works</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-number">1</div>
+                        <h4>Enter Number</h4>
+                        <p>Input any phone number with country code</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-number">2</div>
+                        <h4>API Lookup</h4>
+                        <p>We query multiple databases for information</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-number">3</div>
+                        <h4>Get Results</h4>
+                        <p>View ISP, carrier, location, and accuracy</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Phone Tracker © 2025 | Using open-source APIs for educational purposes</p>
+            <p class="footer-note">Note: Accuracy depends on available data and API limitations</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
