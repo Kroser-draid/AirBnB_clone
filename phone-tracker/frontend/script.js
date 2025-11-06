@@ -1,5 +1,6 @@
 // API Configuration
-const API_URL = 'http://localhost:3000/api';
+// Use relative URL to work in any environment (localhost, production, sandbox)
+const API_URL = '/api';
 
 // DOM Elements
 const phoneInput = document.getElementById('phoneInput');
